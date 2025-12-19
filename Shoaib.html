@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Aintelligence Hub — AI tools, tutorials & practical guides</title>
+  <meta name="description" content="Aintelligence Hub — practical AI tutorials, mobile-first guides, and tool reviews. Learn to use AI from your phone." />
+  <meta name="theme-color" content="#0f1724" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%230f1724' width='100' height='100'/><text x='50' y='58' font-size='48' text-anchor='middle' fill='%23ffffff' font-family='Arial, sans-serif'>AH</text></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b1220; --card:#0f1724; --muted:#9aa6b2; --accent:#5eead4; --glass: rgba(255,255,255,0.03);
+      --maxwidth:1100px; --radius:12px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;font-family:Inter,system-ui,Arial,'Segoe UI',sans-serif;background:linear-gradient(180deg,#061118 0%,var(--bg) 100%);color:#e6eef6;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+    .wrap{max-width:var(--maxwidth);margin:18px auto;padding:16px}
+
+    /* Header */
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#60a5fa);display:flex;align-items:center;justify-content:center;font-weight:700;color:#062022}
+    .site-title{font-weight:700;font-size:18px}
+    .site-sub{font-size:12px;color:var(--muted);margin-top:2px}
+
+    nav{display:flex;gap:10px;align-items:center}
+    .navlink{padding:8px 12px;border-radius:10px;background:transparent;color:var(--muted);text-decoration:none;font-size:14px}
+    .navlink.primary{background:linear-gradient(90deg,var(--accent),#60a5fa);color:#062022}
+
+    .hamb{display:none;background:transparent;border:1px solid rgba(255,255,255,0.04);padding:8px;border-radius:8px}
+
+    /* Hero */
+    .hero{display:flex;flex-direction:column;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:18px;border-radius:var(--radius);margin:16px 0}
+    .hero-grid{display:flex;flex-direction:column;gap:12px}
+    .hero h1{margin:0;font-size:24px}
+    .hero p{margin:0;color:var(--muted)}
+    .cta-row{display:flex;gap:10px;margin-top:12px}
+    .btn{padding:10px 14px;border-radius:10px;border:0;cursor:pointer;font-weight:600}
+    .btn.outline{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+    .btn.primary{background:linear-gradient(90deg,var(--accent),#60a5fa);color:#062022}
+
+    /* Main grid */
+    .grid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:18px}
+    @media(min-width:900px){
+      .grid{grid-template-columns:2fr 1fr}
+      nav{display:flex}
+      .hamb{display:none}
+    }
+
+    /* Posts */
+    .posts{display:flex;flex-direction:column;gap:12px}
+    .card{background:var(--card);padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);}
+    .post-title{font-weight:700;margin:0 0 8px 0}
+    .post-meta{font-size:13px;color:var(--muted);margin-bottom:8px}
+    .excerpt{color:var(--muted);font-size:14px;margin:0}
+
+    /* Sidebar */
+    .sidebar{display:flex;flex-direction:column;gap:12px}
+    .widget h3{margin:0 0 8px 0}
+    .newsletter input{width:100%;padding:10px;margin-top:8px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+
+    /* Footer */
+    footer{margin-top:18px;padding:12px 0;color:var(--muted);font-size:13px;text-align:center}
+
+    /* mobile nav */
+    .mobile-nav{display:none}
+    @media(max-width:899px){
+      nav{display:none}
+      .hamb{display:block}
+      .mobile-nav{display:none;position:fixed;left:0;right:0;top:64px;background:var(--card);padding:12px;border-radius:0 0 12px 12px}
+      .mobile-nav.open{display:block}
+      .grid{grid-template-columns:1fr}
+    }
+
+    /* utility */
+    .muted{color:var(--muted)}
+    .small{font-size:13px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">AH</div>
+        <div>
+          <div class="site-title">Aintelligence Hub</div>
+          <div class="site-sub">Practical AI tutorials, mobile-first guides</div>
+        </div>
+      </div>
+
+      <nav>
+        <a class="navlink" href="#home">Home</a>
+        <a class="navlink" href="#guides">Guides</a>
+        <a class="navlink" href="#tools">Tools</a>
+        <a class="navlink" href="#tutorials">Tutorials</a>
+        <a class="navlink primary" href="#subscribe">Subscribe</a>
+      </nav>
+
+      <button class="hamb" id="hambBtn">☰</button>
+    </header>
+
+    <div class="hero" id="home">
+      <div class="hero-grid">
+        <h1>Learn AI the practical way — tools, tutorials and phone-first guides</h1>
+        <p>Short tutorials, real examples, and step-by-step guides that you can follow on your Android phone — no PC required.</p>
+        <div class="cta-row">
+          <button class="btn primary" onclick="scrollToSection('guides')">Start with Guides</button>
+          <button class="btn outline" onclick="scrollToSection('tools')">Explore Tools</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <main>
+        <section class="posts" id="guides">
+          <!-- Posts will be injected by JS -->
+        </section>
+
+        <section class="card" style="margin-top:12px">
+          <h3 style="margin:0 0 8px 0">About Aintelligence Hub</h3>
+          <p class="muted small" style="margin:0">Aintelligence Hub is a mobile-first AI blog that teaches practical AI usage, tool reviews, and step-by-step tutorials for people who want to apply AI in real life.</p>
+        </section>
+      </main>
+
+      <aside class="sidebar">
+        <div class="card widget">
+          <h3>Search</h3>
+          <input type="search" id="searchInput" placeholder="Search guides or tools" style="width:100%;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit">
+        </div>
+
+        <div class="card widget">
+          <h3 id="tools">Top Tools</h3>
+          <ul class="muted small" style="padding-left:16px;margin:0">
+            <li>Chat assistants &mdash; prompts & workflows</li>
+            <li>Mobile image generators</li>
+            <li>AI voice & audio tools</li>
+            <li>AI video editors (phone friendly)</li>
+          </ul>
+        </div>
+
+        <div class="card widget newsletter" id="subscribe">
+          <h3>Subscribe</h3>
+          <p class="small muted">Join the mailing list for quick AI tips and new guides.</p>
+          <input id="email" type="email" placeholder="your@email.com">
+          <button class="btn primary" style="width:100%;margin-top:8px" onclick="subscribe()">Subscribe</button>
+        </div>
+
+        <div class="card widget">
+          <h3>About Me</h3>
+          <p class="small muted" style="margin:0">Shoaib's mobile-first AI guide hub — learn, build, and apply AI on your phone.</p>
+        </div>
+      </aside>
+    </div>
+
+    <footer>
+      © <span id="year"></span> Aintelligence Hub — Built for phone users. All rights reserved.
+    </footer>
+  </div>
+
+  <div class="mobile-nav" id="mobileNav"></div>
+
+  <script>
+    // Simple demo content - replace with blog CMS or static generation
+    const posts = [
+      {
+        title: 'How to use AI chat assistants on your phone',
+        date: 'Oct 16, 2025',
+        excerpt: 'Step-by-step guide to setting up and using chat assistants (prompts, workflows, and phone tips).',
+        tag: 'Guides'
+      },
+      {
+        title: 'Top 7 free AI tools you can use on Android',
+        date: 'Oct 10, 2025',
+        excerpt: 'List of mobile-friendly AI tools for images, audio, and productivity — tested on phone.',
+        tag: 'Tools'
+      },
+      {
+        title: 'Create thumbnails with AI on your phone (fast)',
+        date: 'Sep 28, 2025',
+        excerpt: 'A fast workflow for making thumbnails using free mobile AI tools and CapCut.',
+        tag: 'Tutorials'
+      }
+    ];
+
+    function renderPosts(filter=''){
+      const container = document.getElementById('guides');
+      container.innerHTML = '';
+      posts.forEach(p=>{
+        if(filter && !p.title.toLowerCase().includes(filter) && !p.excerpt.toLowerCase().includes(filter)) return;
+        const el = document.createElement('article');
+        el.className = 'card';
+        el.innerHTML = `<h2 class="post-title">${p.title}</h2><div class="post-meta">${p.date} • <span class='muted'>${p.tag}</span></div><p class="excerpt">${p.excerpt}</p>`;
+        container.appendChild(el);
+      });
+    }
+
+    renderPosts();
+
+    // Mobile nav toggle
+    const hamb = document.getElementById('hambBtn');
+    const mobileNav = document.getElementById('mobileNav');
+    hamb.addEventListener('click', ()=>{
+      mobileNav.classList.toggle('open');
+      if(mobileNav.classList.contains('open')){
+        mobileNav.innerHTML = `<a class='navlink' href='#home' onclick="mobileClose()">Home</a> <a class='navlink' href='#guides' onclick="mobileClose()">Guides</a> <a class='navlink' href='#tools' onclick="mobileClose()">Tools</a> <a class='navlink' href='#tutorials' onclick="mobileClose()">Tutorials</a> <a class='navlink primary' href='#subscribe' onclick="mobileClose()">Subscribe</a>`;
+      } else mobileNav.innerHTML = '';
+    });
+    function mobileClose(){ mobileNav.classList.remove('open') }
+
+    function scrollToSection(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Simple subscribe stub (replace with backend or Mailchimp later)
+    function subscribe(){
+      const email = document.getElementById('email').value.trim();
+      if(!email || !email.includes('@')){alert('Enter a valid email');return}
+      alert('Thanks! Subscribed: ' + email + ' (demo)');
+      document.getElementById('email').value='';
+    }
+
+    // Search box
+    document.getElementById('searchInput').addEventListener('input', (e)=>{
+      renderPosts(e.target.value.toLowerCase());
+    });
+  </script>
+</body>
+</html>
